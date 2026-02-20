@@ -1,7 +1,8 @@
  const express= require("express")
 const userModel = require("../model/user.model")
 const crypto = require('crypto')
-const jwt = require("jsonwevtoken")
+const jwt = require("jsonwebtoken")
+
 
  const authRouter= express.Router()
 
@@ -37,4 +38,20 @@ const jwt = require("jsonwevtoken")
     const token= jwt.sign({
         id:user._id
     },process.env.JWT_SECRET,{expiresIn:"7d"})
+
+    res.cookie("token",token)
+    res.status(201).json({
+        message:"user registered successfull",
+        user:{
+            email:user.email,
+            username:user.username,
+            bio:user.bio,
+            profileImage: user.profileImage
+        }
+    })
+
  })
+ authRouter.post('/login',async(req,res)=>{
+    
+ })
+  module.exports=authRouter
